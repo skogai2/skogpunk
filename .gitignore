@@ -1,9 +1,16 @@
-data/
+/data/
 node_modules/
 /tmp
 /package-lock.json
 /.skogix
 *-debug.log
 .gradle/
+.kotlin/
 build/
 app/build/
+
+# Machine-local Android configuration and signing material
+local.properties
+app/google-services.json
+*.keystore
+*.jks

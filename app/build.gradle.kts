@@ -1,5 +1,4 @@
 import java.time.Duration
-import java.io.File
 
 plugins {
     alias(libs.plugins.android.application)
@@ -40,12 +39,6 @@ android {
                     ?: System.getenv("KEY_PASSWORD")
             }
         }
-        getByName("debug") {
-            storeFile = file("${rootDir}/debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
     }
 
     buildTypes {
@@ -55,9 +48,6 @@ android {
             if (releaseSigning.storeFile != null) {
                 signingConfig = releaseSigning
             }
-        }
-        debug {
-            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
